@@ -1,0 +1,39 @@
+# ── API Keys & Secrets ────────────────────────────────────────────────────
+# config.json contains real API keys — DO NOT commit
+config.json
+
+# ── Python ────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env/
+
+# ── IDE ───────────────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ── OS ────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ── Runtime data (generated at runtime, cleaned each run) ──────────────────
+data/inboxes/
+data/tasks/
+data/protocols/
+
+# ── Qdrant data (if run locally without Docker) ────────────────────────────
+qdrant_data/

@@ -1,0 +1,90 @@
+{
+  "_readme": "复制此文件为 config.json 并填入真实的 API Key。config.json 已在 .gitignore 中排除。",
+  "agents": [
+    "hr",
+    "policy",
+    "navigation",
+    "finance"
+  ],
+  "data_dir": "data",
+  "inbox_dir": "data/inboxes",
+  "task_dir": "data/tasks",
+  "skill_dir": "skill/skills",
+  "log_level": "INFO",
+  "agent_tick_interval": 0.5,
+  "background_max_workers": 4,
+
+  "llm": {
+    "provider": "mock",
+    "api_key": "",
+    "model": "qwen-max",
+    "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions"
+  },
+
+  "_llm_presets": {
+    "_usage": "将下方对应 provider 的内容复制到上方 llm 字段，程序只读 llm 字段",
+    "mock": {
+      "provider": "mock",
+      "api_key": "",
+      "model": "mock",
+      "base_url": ""
+    },
+    "deepseek": {
+      "provider": "deepseek",
+      "api_key": "sk-your-deepseek-key",
+      "model": "deepseek-chat",
+      "base_url": "https://api.deepseek.com/chat/completions"
+    },
+    "qwen": {
+      "provider": "qwen",
+      "api_key": "sk-your-dashscope-key",
+      "model": "qwen-max",
+      "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions"
+    },
+    "openai": {
+      "provider": "openai",
+      "api_key": "sk-your-openai-key",
+      "model": "gpt-4o-mini",
+      "base_url": "https://api.openai.com/v1/chat/completions"
+    },
+    "anthropic": {
+      "provider": "anthropic",
+      "api_key": "sk-ant-your-key",
+      "model": "claude-sonnet-4-20250514",
+      "base_url": ""
+    }
+  },
+
+  "tools": {
+    "policy_api": {
+      "tavily_api_key": "tvly-your-key",
+      "tavily_base_url": "https://api.tavily.com/v1/search",
+      "web_search_enabled": false,
+      "timeout": 10
+    },
+    "map_api": {
+      "_readme": "高德地图 API Key 申请地址：https://lbs.amap.com → 注册 → 创建Web服务应用",
+      "provider": "amap",
+      "api_key": "your-amap-key",
+      "geocode_url": "https://restapi.amap.com/v3/geocode/geo",
+      "driving_url": "https://restapi.amap.com/v3/direction/driving",
+      "walking_url": "https://restapi.amap.com/v3/direction/walking",
+      "transit_url": "https://restapi.amap.com/v3/direction/transit/integrated"
+    }
+  },
+
+  "qdrant": {
+    "host": "localhost",
+    "port": 6333,
+    "collection": "enterprise_knowledge",
+    "check_compatibility": false,
+    "_readme": "先运行 docker run -p 6333:6333 qdrant/qdrant 启动 Qdrant，或用 mock 模式跳过"
+  },
+
+  "embedding": {
+    "provider": "mock",
+    "api_key": "",
+    "model": "text-embedding-v3",
+    "_readme": "provider 可选: dashscope, openai, local (sentence-transformers), mock"
+  }
+}
